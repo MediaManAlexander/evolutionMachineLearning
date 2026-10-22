@@ -144,7 +144,7 @@ class evolutionMachineLearning {
         scanner.close();
         
         int initPopulationSize = 26;
-        int maxAllowedMutations = 5;
+        int maxAllowedMutations = 3;
         int minOffSpring = 25;
         int maxOffSpring = 26;
 
