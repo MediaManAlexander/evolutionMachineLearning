@@ -111,7 +111,7 @@ class evolutionMachineLearning {
         return parents;
     }
 
-    public static ArrayList<Agent> bestPerformersSelection(int numParentsReturn) {
+    public static ArrayList<Agent> sortAgentsByFitness(ArrayList<Agent> agentList) {
         ArrayList<Agent> sortedAgents = new ArrayList<Agent>();
 
         for (Agent agent : populationList) {
@@ -124,12 +124,37 @@ class evolutionMachineLearning {
             else return 0;
         });
 
+        return sortedAgents;
+    }
+
+    // This function sorts all agents of the population by fitness. The function returns numParentsReturn Agents with
+    // the best fitness.
+    public static ArrayList<Agent> bestPerformersSelection(int numParentsReturn) {
+        
+        ArrayList<Agent> sortedAgents = sortAgentsByFitness(populationList);
+
         ArrayList<Agent> returnList = new ArrayList<Agent>();
         for (int i = 0; i < numParentsReturn; i++) {
             returnList.add(sortedAgents.get(i));
         }
 
         return returnList;
+    }
+
+    
+    // Will return a list of parents from the population where the Agents with the
+    // best fitness are most likely to be randomly selected.
+    public static ArrayList<Agent> breedingChancesSelection(int numParentsReturn) {
+        ArrayList<Agent> sortedPop = sortAgentsByFitness(populationList);
+
+        ArrayList<Agent> parents = new ArrayList<>();
+        
+        for (int i = 0; i < numParentsReturn; i++) {
+            parents.add(sortedPop.get((int) Math.floor(Math.log(random.nextDouble()) / Math.log(0.5))));
+        }
+
+        return parents;
+
     }
 
     
