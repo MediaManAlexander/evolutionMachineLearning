@@ -1,3 +1,5 @@
+import java.util.Random;
+
 public class NeuronFlow {
     
     int numHiddenLayers;
@@ -34,6 +36,17 @@ public class NeuronFlow {
         }
         
         weightCollection[this.numHiddenLayers] = new NeatMatrix(this.numOut, this.hiddenLayerSize, weightRange);
+    }
+
+    public NeuronFlow(NeatMatrix[] weightCollection, NeatMatrix[] biasCollection) {
+        this.weightCollection = weightCollection;
+        this.biasCollection = biasCollection;
+
+        // Derive info from given variables
+        this.numHiddenLayers = biasCollection.length;
+        this.hiddenLayerSize = biasCollection[0].numRows;
+        this.numIn = weightCollection[0].numColumns;
+        this.numOut = weightCollection[this.numHiddenLayers].numRows;
     }
     
     public double sigmoidFunc(double x) {
@@ -80,6 +93,93 @@ public class NeuronFlow {
         
         return predictions;
     }
+
+    public double getError(double[] predictions, double[] actualValues) {
+        // General error formula
+
+        double sum = 0;
+
+        for (int i = 0; i < predictions.length; i++) {
+            sum += Math.pow(predictions[i] - actualValues[i], 2);
+        }
+
+        return sum / predictions.length;
+    }
+
+    // Getters and setters
     
+    public int getNumHiddenLayers() {
+        return numHiddenLayers;
+    }
+
+    public int getNumIn() {
+        return numIn;
+    }
+
+    public int getNumOut() {
+        return numOut;
+    }
+
+    public int getHiddenLayerSize() {
+        return hiddenLayerSize;
+    }
+
+    public NeatMatrix[] getBiasCollection() {
+        return biasCollection;
+    }
+
+    public NeatMatrix[] getWeightCollection() {
+        return weightCollection;
+    }
     
+    public void setBiasCollection(NeatMatrix[] biasCollection) {
+        this.biasCollection = biasCollection;
+    }
+
+    public void setWeightCollection(NeatMatrix[] weightCollection) {
+        this.weightCollection = weightCollection;
+    }
+
+    // Static functions
+
+    public static NeuronFlow combineNeuralNetworks(NeuronFlow parent1, NeuronFlow parent2) {
+        Random random = new Random();
+
+        NeatMatrix[] weightCollectionGenes1 = parent1.getWeightCollection();
+        NeatMatrix[] weightCollectionGenes2 = parent2.getWeightCollection();
+
+        NeatMatrix[] childWeightCollection = new NeatMatrix[weightCollectionGenes1.length];
+
+        // Iterates through every weight matrix for each parent, adds a random mutation matrix, then selects a row from each parent for the child randomly
+
+        for (int i = 0; i < weightCollectionGenes1.length; i++) {
+            
+            NeatMatrix currWeights1 = weightCollectionGenes1[i];
+            NeatMatrix currWeights2 = weightCollectionGenes2[i];
+            double[][] currChildWeights = new double[currWeights1.numRows][currWeights1.numColumns]; 
+
+            NeatMatrix genes1 = currWeights1.add(new NeatMatrix(currWeights1.numRows, currWeights1.numColumns, new double[] {-1, 1}));
+            NeatMatrix genes2 = currWeights2.add(new NeatMatrix(currWeights2.numRows, currWeights2.numColumns, new double[] {-1, 1}));
+
+            for (int j = 0; j < currWeights1.numRows; j++) {
+                currChildWeights[j] = random.nextInt(2) == 1 ? genes1.getArray()[j] : genes2.getArray()[j];
+            }
+
+            childWeightCollection[i] = new NeatMatrix(currChildWeights);
+        }
+
+        NeatMatrix[] biasCollectionGenes1 = parent1.getBiasCollection();
+        NeatMatrix[] biasCollectionGenes2 = parent2.getBiasCollection();
+
+        NeatMatrix[] childBiasCollection = new NeatMatrix[biasCollectionGenes1.length];
+
+        for (int i = 0; i < biasCollectionGenes1.length; i++) {
+            NeatMatrix genes1 = biasCollectionGenes1[i].add(new NeatMatrix(biasCollectionGenes1[i].numRows, biasCollectionGenes1[i].numColumns, new double[] {-1, 1}));
+            NeatMatrix genes2 = biasCollectionGenes2[i].add(new NeatMatrix(biasCollectionGenes2[i].numRows, biasCollectionGenes2[i].numColumns, new double[] {-1, 1}));
+
+            childBiasCollection[i] = random.nextInt(2) == 1 ? genes1 : genes2;
+        }
+
+        return new NeuronFlow(childWeightCollection, childBiasCollection);
+    } 
 }
