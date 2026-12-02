@@ -27,6 +27,27 @@ public class NeatMatrix {
         return null;
     }
 
+    public NeatMatrix multiply(NeatMatrix matrix) {
+        if (this.numColumns == matrix.numRows) {
+            double[][] retArray = new double[this.numRows][matrix.numColumns];
+            
+            for (int m1r = 0; m1r < this.numRows; m1r++) {
+                for (int m2c = 0; m2c < matrix.numColumns; m2c++) {
+                    double currTotal = 0;
+                    for (int m1c = 0; m1c < this.numColumns; m1c++) {
+                        currTotal += this.array[m1r][m1c] * matrix.array[m1c][m2c];
+                    }
+
+                    retArray[m1r][m2c] = currTotal;
+                }
+            }
+
+            return new NeatMatrix(retArray);
+        }
+
+        return null;
+    }
+
     public void displayArray() {
         for (int i = 0; i < this.numRows; i++) {
             for (int j = 0; j < this.numColumns; j++) {
@@ -52,6 +73,19 @@ public class NeatMatrix {
             {1, 2, 1}
         });
 
-        (t1.add(t2)).displayArray();
+        NeatMatrix t3 = new NeatMatrix(new double[][] {
+            {1, 1, 1},
+            {1, 1, 1},
+            {1, 1, 1},
+            {1, 1, 1}
+        });
+
+        NeatMatrix t4 = new NeatMatrix(new double[][] {
+            {1, 1},
+            {1, 1},
+            {1, 1}
+        });
+
+        (t3.multiply(t4)).displayArray();
     }
 }
