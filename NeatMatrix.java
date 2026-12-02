@@ -1,6 +1,8 @@
+import java.util.Random;
+
 public class NeatMatrix {
     
-    public double[][] array = {};
+    double[][] array = {};
     public int numRows = 0;
     public int numColumns = 0;
 
@@ -10,6 +12,20 @@ public class NeatMatrix {
         this.numColumns = array[0].length;
     }
 
+    public NeatMatrix(int numRows, int numCols, double[] randRange) {
+        Random random = new Random();
+
+        this.array = new double[numRows][numCols];
+        this.numRows = numRows;
+        this.numColumns = numCols;
+
+        for (int i = 0; i < numRows; i++) {
+            for (int j = 0; j < numCols; j++) {
+                this.array[i][j] = random.nextDouble(randRange[0], randRange[1]);
+            }
+        }
+    }
+
     public NeatMatrix add(NeatMatrix matrix) {
         if ((this.numRows == matrix.numRows) && (this.numColumns == matrix.numColumns)) {
 
@@ -17,7 +33,7 @@ public class NeatMatrix {
 
             for (int i = 0; i < this.numRows; i++) {
                 for (int j = 0; j < this.numColumns; j++) {
-                    retArray[i][j] = this.array[i][j] + matrix.array[i][j];
+                    retArray[i][j] = this.array[i][j] + matrix.getArray()[i][j];
                 }
             }
 
@@ -35,7 +51,7 @@ public class NeatMatrix {
                 for (int m2c = 0; m2c < matrix.numColumns; m2c++) {
                     double currTotal = 0;
                     for (int m1c = 0; m1c < this.numColumns; m1c++) {
-                        currTotal += this.array[m1r][m1c] * matrix.array[m1c][m2c];
+                        currTotal += this.array[m1r][m1c] * matrix.getArray()[m1c][m2c];
                     }
 
                     retArray[m1r][m2c] = currTotal;

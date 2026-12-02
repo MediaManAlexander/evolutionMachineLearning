@@ -17,5 +17,12 @@ class testing {
         // for (Agent agent : evolutionMachineLearning.bestPerformersSelection(2)) {
         //     System.out.println(agent.genes + " : " + agent.fitness);
         // }
+
+        NeuronFlow tNetwork = new NeuronFlow(3, 2, 3, -1);
+        double[] predictions = tNetwork.predict(new double[] {2, 3, 3});
+
+        for (double prediction : predictions) {
+            System.out.println(prediction);
+        }
     }
 }
