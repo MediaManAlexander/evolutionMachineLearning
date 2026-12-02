@@ -1,4 +1,9 @@
 import java.util.Random;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class NeuronFlow {
     
@@ -47,6 +52,22 @@ public class NeuronFlow {
         this.hiddenLayerSize = biasCollection[0].numRows;
         this.numIn = weightCollection[0].numColumns;
         this.numOut = weightCollection[this.numHiddenLayers].numRows;
+    }
+
+    public NeuronFlow(String fileName) throws IOException {
+        Gson gson = new Gson();
+        try (FileReader reader = new FileReader(fileName)) {
+            NeuronFlow loaded = gson.fromJson(reader, NeuronFlow.class);
+            if (loaded != null) {
+                this.numHiddenLayers = loaded.numHiddenLayers;
+                this.numIn = loaded.numIn;
+                this.numOut = loaded.numOut;
+                this.hiddenLayerSize = loaded.hiddenLayerSize;
+
+                this.biasCollection = loaded.biasCollection;
+                this.weightCollection = loaded.weightCollection;
+            }
+        }
     }
     
     public double sigmoidFunc(double x) {
@@ -104,6 +125,14 @@ public class NeuronFlow {
         }
 
         return sum / predictions.length;
+    }
+
+    public void saveToJson(String fileName) throws IOException {
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+
+        try (FileWriter writer = new FileWriter(fileName)) {
+            gson.toJson(this, writer);
+        }
     }
 
     // Getters and setters

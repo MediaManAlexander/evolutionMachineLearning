@@ -1,7 +1,8 @@
+import java.io.IOException;
 import java.util.ArrayList;
 
 class testing {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         // String targetString = "target";
 
         // ArrayList<Agent> testList = new ArrayList<Agent>();
@@ -19,10 +20,14 @@ class testing {
         // }
 
         // NeuronFlow tNetwork = new NeuronFlow(3, 2, 3, -1);
-        // double[] predictions = tNetwork.predict(new double[] {2, 3, 3});
-
-        // for (double prediction : predictions) {
-        //     System.out.println(prediction);
-        // }
+        
+        // tNetwork.saveToJson("test.json");
+        
+        NeuronFlow tNetwork = new NeuronFlow("test.json");
+        double[] predictions = tNetwork.predict(new double[] {2, 3, 3});
+    
+        for (double prediction : predictions) {
+            System.out.println(prediction);
+        }
     }
 }
